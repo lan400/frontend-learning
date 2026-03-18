@@ -1,0 +1,31 @@
+{
+  "name": "xiaoshen-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview",
+    "e2e:check": "node ./scripts/check-e2e-env.mjs",
+    "e2e": "npm run e2e:check && playwright test",
+    "e2e:headed": "npm run e2e:check && playwright test --headed"
+  },
+  "dependencies": {
+    "@wangeditor/editor": "^5.1.23",
+    "@wangeditor/editor-for-vue": "^5.1.12",
+    "axios": "^1.8.4",
+    "dayjs": "^1.11.13",
+    "pinia": "^3.0.1",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.2",
+    "playwright": "^1.58.2",
+    "typescript": "^5.9.3",
+    "vite": "^6.2.0",
+    "vue-tsc": "^3.2.6"
+  }
+}

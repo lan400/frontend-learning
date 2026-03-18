@@ -1,0 +1,16 @@
+[Unit]
+Description=Xiaoshen Backend Service
+After=network.target mysqld.service mysql.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/exercises/exercises/backend
+Environment=APP_UPLOAD_DIR=/home/exercises/exercises/backend/uploads
+ExecStart=/home/exercises/exercises/deploy/scripts/run-backend.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
