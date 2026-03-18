@@ -98,6 +98,34 @@ npm run e2e
 - 测试结束后会清理测试内容、分类和媒体
 - 当前后端没有删除用户接口，因此测试用户账号会保留在本地开发库中
 
+## Git 推送
+
+仓库根目录已提供一键推送脚本：
+
+```bash
+./push.sh
+```
+
+首次使用时，需要先把远端仓库地址传进去：
+
+```bash
+./push.sh https://github.com/lan400/<your-repo>.git "feat: initial import"
+```
+
+脚本会自动执行：
+
+- `git add -A`
+- `git commit -m "<message>"`
+- `git push -u origin <current-branch>`
+
+后续只要远端 `origin` 已配置好，就可以直接执行：
+
+```bash
+./push.sh "feat: update homepage"
+```
+
+如果没有传提交信息，脚本会自动生成一个带时间戳的默认 commit message。
+
 ## 说明
 
 - 当前仓库已在本机完成后端编译、前端构建与 `Playwright e2e` 验证。
